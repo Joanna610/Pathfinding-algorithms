@@ -117,41 +117,65 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named MyProject
+# Target rules for targets named Maze
 
 # Build rule for target.
-MyProject: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 MyProject
-.PHONY : MyProject
+Maze: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Maze
+.PHONY : Maze
 
 # fast build rule for target.
-MyProject/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyProject.dir/build.make CMakeFiles/MyProject.dir/build
-.PHONY : MyProject/fast
+Maze/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/build
+.PHONY : Maze/fast
 
-algorithm.o: algorithm.cpp.o
-.PHONY : algorithm.o
+src/Maze.o: src/Maze.cpp.o
+.PHONY : src/Maze.o
 
 # target to build an object file
-algorithm.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyProject.dir/build.make CMakeFiles/MyProject.dir/algorithm.cpp.o
-.PHONY : algorithm.cpp.o
+src/Maze.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/Maze.cpp.o
+.PHONY : src/Maze.cpp.o
 
-algorithm.i: algorithm.cpp.i
-.PHONY : algorithm.i
+src/Maze.i: src/Maze.cpp.i
+.PHONY : src/Maze.i
 
 # target to preprocess a source file
-algorithm.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyProject.dir/build.make CMakeFiles/MyProject.dir/algorithm.cpp.i
-.PHONY : algorithm.cpp.i
+src/Maze.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/Maze.cpp.i
+.PHONY : src/Maze.cpp.i
 
-algorithm.s: algorithm.cpp.s
-.PHONY : algorithm.s
+src/Maze.s: src/Maze.cpp.s
+.PHONY : src/Maze.s
 
 # target to generate assembly for a file
-algorithm.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyProject.dir/build.make CMakeFiles/MyProject.dir/algorithm.cpp.s
-.PHONY : algorithm.cpp.s
+src/Maze.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/Maze.cpp.s
+.PHONY : src/Maze.cpp.s
+
+src/main.o: src/main.cpp.o
+.PHONY : src/main.o
+
+# target to build an object file
+src/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/main.cpp.o
+.PHONY : src/main.cpp.o
+
+src/main.i: src/main.cpp.i
+.PHONY : src/main.i
+
+# target to preprocess a source file
+src/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/main.cpp.i
+.PHONY : src/main.cpp.i
+
+src/main.s: src/main.cpp.s
+.PHONY : src/main.s
+
+# target to generate assembly for a file
+src/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Maze.dir/build.make CMakeFiles/Maze.dir/src/main.cpp.s
+.PHONY : src/main.cpp.s
 
 # Help Target
 help:
@@ -161,10 +185,13 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... MyProject"
-	@echo "... algorithm.o"
-	@echo "... algorithm.i"
-	@echo "... algorithm.s"
+	@echo "... Maze"
+	@echo "... src/Maze.o"
+	@echo "... src/Maze.i"
+	@echo "... src/Maze.s"
+	@echo "... src/main.o"
+	@echo "... src/main.i"
+	@echo "... src/main.s"
 .PHONY : help
 
 

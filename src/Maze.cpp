@@ -1,57 +1,8 @@
 // AI GENERATED
 
-#include <GLFW/glfw3.h>
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
-#include <thread>
-#include <chrono>
-#include <mutex>
-#include <atomic>
+#include "../inc/Maze.h"
 
-using namespace std::this_thread;
-using namespace std::chrono;
-
-// ==============================
-// MAZE SETTINGS
-// ==============================
-
-const int size = 50;
-const int CELL_COUNT = size * size;
-
-int delay = 0;          // Delay in nanoseconds
-float wallThickness = 2.0f; // Wall thickness in pixels
-
-// ==============================
-// MAZE CREATION
-// ==============================
-
-bool visited[CELL_COUNT] = {0};
-
-// [0] = left wall
-// [1] = top wall
-// 0 = wall exists
-// 1 = wall removed
-
-bool walls[CELL_COUNT][2] = {0};
-
-std::mutex wallsMutex;
-
-std::atomic<int> currentCell(0);
-std::atomic<bool> generationFinished(false);
-
-// ==============================
-// MAZE SOLVING VARIABLES
-// ==============================
-
-int start = 0;
-int goal = CELL_COUNT - 1;
-
-// ==============================
-// FIND NEXT CELL
-// ==============================
-
-int nextCell(int pos, int size)
+int Maze::nextCell(int pos)
 {
     int optionCount = 0;
     int options[4];
@@ -106,9 +57,8 @@ int nextCell(int pos, int size)
 // CONNECT TWO CELLS
 // ==============================
 
-void connect(int pos1, int pos2)
+void Maze::connect(int pos1, int pos2)
 {
-    std::lock_guard<std::mutex> lock(wallsMutex);
 
     // RIGHT
     if (pos2 == pos1 + 1)
@@ -135,11 +85,7 @@ void connect(int pos1, int pos2)
     }
 }
 
-// ==============================
-// RANDOM DFS
-// ==============================
-
-void randomdfs(int cell)
+void Maze::randomdfs(int cell)
 {
     visited[cell] = 1;
 
@@ -147,7 +93,7 @@ void randomdfs(int cell)
 
     while (true)
     {
-        int direction = nextCell(cell, size);
+        int direction = nextCell(cell);
 
         // No more unvisited neighbors
         if (direction == 0)
@@ -156,8 +102,6 @@ void randomdfs(int cell)
         }
 
         int next = cell + direction;
-
-        sleep_for(nanoseconds(delay));
 
         // Remove the wall
         connect(cell, next);
@@ -179,7 +123,7 @@ void randomdfs(int cell)
 // CREATE MAZE
 // ==============================
 
-void createMazeDFS()
+void Maze::createMazeDFS()
 {
     for (int i = 0; i < CELL_COUNT; i++)
     {
@@ -195,7 +139,7 @@ void createMazeDFS()
 // DRAW WALL AS RECTANGLE
 // ==============================
 
-void drawVerticalWall(float x, float y1, float y2, float thickness)
+void Maze::drawVerticalWall(float x, float y1, float y2, float thickness)
 {
     float half = thickness / 2.0f;
 
@@ -209,7 +153,7 @@ void drawVerticalWall(float x, float y1, float y2, float thickness)
     glEnd();
 }
 
-void drawHorizontalWall(float x1, float x2, float y, float thickness)
+void Maze::drawHorizontalWall(float x1, float x2, float y, float thickness)
 {
     float half = thickness / 2.0f;
 
@@ -223,11 +167,7 @@ void drawHorizontalWall(float x1, float x2, float y, float thickness)
     glEnd();
 }
 
-// ==============================
-// DRAW MAZE
-// ==============================
-
-int draw()
+int Maze::draw()
 {
     GLFWwindow* window;
 
@@ -272,7 +212,6 @@ int draw()
 
         // Copy wall data safely
         {
-            std::lock_guard<std::mutex> lock(wallsMutex);
 
             for (int i = 0; i < CELL_COUNT; i++)
             {
@@ -398,24 +337,4 @@ int draw()
     glfwTerminate();
 
     return 0;
-}
-
-// ==============================
-// MAIN
-// ==============================
-
-int main()
-{
-    srand((unsigned int)time(NULL));
-
-    // Generate maze in a separate thread
-    std::thread mazeGenerator(createMazeDFS);
-
-    // Draw maze in the main thread
-    int result = draw();
-
-    // Wait for generation thread
-    mazeGenerator.join();
-
-    return result;
 }

@@ -1,3 +1,3 @@
-/home/joanna/Desktop/Pathfinding-algorithms/build/CMakeFiles/MyProject.dir
+/home/joanna/Desktop/Pathfinding-algorithms/build/CMakeFiles/Maze.dir
 /home/joanna/Desktop/Pathfinding-algorithms/build/CMakeFiles/edit_cache.dir
 /home/joanna/Desktop/Pathfinding-algorithms/build/CMakeFiles/rebuild_cache.dir
